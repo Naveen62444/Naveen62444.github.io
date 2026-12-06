@@ -221,3 +221,6 @@ html.skip-startup #portal-intro{display:none!important}html.skip-startup body{ov
 
 /* Leadership role placement */
 .volunteer-role{margin:.28rem 0 .75rem;color:var(--accent,#66f0c8);font-family:Consolas,"Courier New",monospace;font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.experience-box .volunteer-role + p{margin-top:0}
+
+.portal-intro.rain-only .portal-content > *{opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .35s ease,transform .35s ease}
+.portal-intro.rain-only.show-name .portal-kicker,.portal-intro.rain-only.show-name .portal-name,.portal-intro.rain-only.show-role .portal-role,.portal-intro.rain-only.show-enter .portal-enter,.portal-intro.rain-only.show-enter .portal-hint{opacity:1;visibility:visible;transform:translateY(0)}

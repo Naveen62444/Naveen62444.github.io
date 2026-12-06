@@ -50,7 +50,7 @@ if(!reduceMotion){const selector='h1,h2,h3,h4,p:not(.eyebrow):not(.open),li,.met
   const intro=document.getElementById('portal-intro');
   if(!intro) return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){intro.classList.add('matrix-awake');return;}
-  setTimeout(()=>intro.classList.add('matrix-awake'),3450);
+  // Matrix begins after Y.
 })();
 
 (()=>{
@@ -93,53 +93,18 @@ if(!reduceMotion){const selector='h1,h2,h3,h4,p:not(.eyebrow):not(.open),li,.met
     ['',''],
     ['NOTICE: cinematic simulation only. No real IP, location, files or browsing data are accessed.','dim']
   ];
-  let li=0;
-  const mistakes={
-    '[NET] Checking internet speed ........ 9999 Mbps*': '[NET] Checking internet speeed ........ 9999 Mbps*',
-    '[IP] Checking IP address ............. 203.0.113.': null,
-    '[SYS] Downloading system files ....... 48%': '[SYS] Downloading systm files ....... 48%',
-    '[TASK] Installing virus.exe ..........': '[TASK] Instaling virus.exe ..........',
-    '[PATCH] Installing courage_update_v2.0': '[PATCH] Installng courage_update_v2.0'
-  };
-  function typeWithCorrection(span,target,done){
-    let wrong=mistakes[target];
-    // Demo IP line is dynamic, so synthesize its typo from its real target string.
-    if(target.startsWith('[IP] Checking IP address')) wrong=target.replace('address','adress');
-    const first=wrong||target;
-    let i=0;
-    const forwardSpeed=target.length>72?3:target.length>42?5:8;
-    const typeForward=()=>{
-      span.textContent=first.slice(0,++i);
-      if(i<first.length){setTimeout(typeForward,forwardSpeed);return;}
-      if(!wrong){done();return;}
-      setTimeout(()=>eraseToDifference(span,wrong,target,done),130);
-    };
-    typeForward();
-  }
-  function eraseToDifference(span,wrong,target,done){
-    let common=0;while(common<wrong.length&&common<target.length&&wrong[common]===target[common])common++;
-    let shown=wrong;
-    const erase=()=>{
-      if(shown.length>common){shown=shown.slice(0,-1);span.textContent=shown;setTimeout(erase,16);}
-      else setTimeout(()=>rewrite(),55);
-    };
-    let j=common;
-    const rewrite=()=>{
-      span.textContent=target.slice(0,++j);
-      if(j<target.length)setTimeout(rewrite,6);else done();
-    };
-    erase();
-  }
-  function addLine(){
-    if(li>=lines.length){prompt.hidden=false;const help=document.createElement('div');help.className='startup-help';help.textContent='Type Y or N on your keyboard. Enter / Space / Scroll are locked until Y is accepted.';prompt.after(help);return;}
-    const [text,cls]=lines[li++],span=document.createElement('span');
-    span.className='cmd-line '+cls+' is-typing';out.appendChild(span);
-    const finish=()=>{span.classList.remove('is-typing');span.classList.add('is-finished');setTimeout(addLine,text===''?28:48);};
-    typeWithCorrection(span,text,finish);
-  }
-  setTimeout(addLine,240);
-
-  function appendResponse(text,cls){const line=document.createElement('span');line.className='cmd-line '+cls;line.textContent=text;out.appendChild(line);line.scrollIntoView({block:'nearest'});}
+  const CMD_DURATION_MS=2000;
+    const started=performance.now();
+    const spans=lines.map(([,cls])=>{const el=document.createElement('span');el.className='cmd-line '+cls;out.appendChild(el);return el;});
+    const total=lines.reduce((n,[text])=>n+Math.max(1,text.length),0);
+    function tick(now){let budget=Math.floor(Math.min(1,(now-started)/CMD_DURATION_MS)*total);
+      lines.forEach(([text],i)=>{spans[i].textContent=text.slice(0,Math.max(0,Math.min(text.length,budget)));budget-=Math.max(1,text.length);});
+      out.scrollTop=out.scrollHeight;
+      if(now-started<CMD_DURATION_MS)requestAnimationFrame(tick);
+      else{lines.forEach(([text],i)=>spans[i].textContent=text);prompt.hidden=false;}
+    }
+    requestAnimationFrame(tick);
+    function appendResponse(text,cls){const line=document.createElement('span');line.className='cmd-line '+cls;line.textContent=text;out.appendChild(line);line.scrollIntoView({block:'nearest'});}
   function key(e){
     if(prompt.hidden)return;
     const k=e.key.toLowerCase();if(k!=='y'&&k!=='n')return;e.preventDefault();answer.textContent=k.toUpperCase();
@@ -151,7 +116,7 @@ if(!reduceMotion){const selector='h1,h2,h3,h4,p:not(.eyebrow):not(.open),li,.met
       try{sessionStorage.setItem('naveenPortfolioEntered','1');}catch(e){}
       removeEventListener('keydown',key);
       appendResponse('[ACCESS GRANTED] Excellent decision. Loading portfolio...','ok');
-      setTimeout(()=>{box.classList.add('done');intro.classList.add('cmd-ready');setTimeout(()=>document.getElementById('portal-enter')?.focus({preventScroll:true}),520);},520);
+      box.classList.add('done');intro.classList.add('cmd-ready','matrix-awake','rain-only');setTimeout(()=>intro.classList.add('show-name'),1500);setTimeout(()=>intro.classList.add('show-role'),2100);setTimeout(()=>{intro.classList.add('show-enter');document.getElementById('portal-enter')?.focus({preventScroll:true});},2500);
     }
   }
   addEventListener('keydown',key);

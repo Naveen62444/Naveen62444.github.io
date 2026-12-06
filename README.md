@@ -42,3 +42,6 @@ Some of the experiences that shaped me most happened outside the classroom and w
 Becoming an NSS Unit Head gave me responsibility for others, but the bigger lesson was understanding that leadership is often about showing up, helping people work together and taking responsibility when things are difficult.
 
 Whether I am supporting a customer, working with a colleague, contributing to a community or building technology, I try to remember that behind every problem is a person who needs to be understood. I would rather take the time to listen, learn what the person really needs and understand the problem properly before looking at the options and working towards a practical solution.
+
+### Startup
+CMD typing completes in 2 seconds. After Y, Matrix rain appears alone for 1.5 seconds before the name reveal.
